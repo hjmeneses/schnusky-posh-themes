@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": false,
+      "segments": [
+        {
+          "type": "claude",
+          "style": "plain",
+          "template": " {{ .Model.DisplayName }}",
+          "foreground": "#61afef"
+        },
+        {
+          "type": "claude",
+          "style": "plain",
+          "template": "{{ if .ContextWindow }} ctx:{{ .TokenUsagePercent.GaugeUsed }}{{- end }}",
+          "foreground": "#e06c75",
+          "foreground_templates": [
+            "{{ if and .ContextWindow (lt .TokenUsagePercent 50) }}#98c379{{ end }}",
+            "{{ if and .ContextWindow (ge .TokenUsagePercent 50) (lt .TokenUsagePercent 80) }}#e5c07b{{ end }}"
+          ]
+        },
+        {
+          "type": "claude",
+          "style": "plain",
+          "template": "{{ with .RateLimits }}{{ if .FiveHour }} 5h:{{ printf \"%.0f\" .FiveHour.UsedPercentage }}%{{- end }}{{ end }}",
+          "foreground": "#e5c07b"
+        },
+        {
+          "type": "claude",
+          "style": "plain",
+          "template": "{{ with .RateLimits }}{{ if .SevenDay }} 7d:{{ printf \"%.0f\" .SevenDay.UsedPercentage }}%{{- end }}{{ end }}",
+          "foreground": "#e06c75"
+        },
+        {
+          "type": "claude",
+          "style": "plain",
+          "template": " {{ .Workspace.CurrentDir }}",
+          "foreground": "#98c379"
+        }
+      ]
+    }
+  ]
+}

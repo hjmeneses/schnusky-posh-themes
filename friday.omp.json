@@ -1,0 +1,272 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#00E5FF",
+          "template": "╭─"
+        },
+        {
+          "background": "#0B0F14",
+          "foreground": "#FF6A13",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": " 󰝨 {{ .Name }} ",
+          "type": "shell"
+        },
+        {
+          "background": "#16202B",
+          "foreground": "#FFB000",
+          "powerline_symbol": "",
+          "options": {
+            "display_default": false
+          },
+          "style": "powerline",
+          "template": "  {{ .UserName }}{{ if .SSHSession }}@{{ .HostName }}{{ end }} ",
+          "type": "session"
+        },
+        {
+          "background": "#16202B",
+          "foreground": "#FF3B30",
+          "style": "diamond",
+          "template": "<parentBackground></>  ",
+          "type": "root"
+        },
+        {
+          "background": "#0B0F14",
+          "foreground": "#FFB000",
+          "powerline_symbol": "",
+          "options": {
+            "folder_icon": "\uea83",
+            "home_icon": "",
+            "mapped_locations_enabled": true,
+            "mapped_locations": {
+              "~": "",
+              "~/Desktop": " Desktop",
+              "~/Documents": "󰈙 Docs",
+              "~/Downloads": "󰇚 Downloads",
+              "~/Pictures": " Pictures",
+              "~/.config/ohmyposh": " OMP",
+              "C:/AWS-Reports": " AWS Reports",
+              "~/Music": " Music",
+              "~/Videos": " Videos",
+              "~/.config": " Config",
+              "~/GitHub": " Github",
+              "~/Projects": "󰲋 Projects",
+              "~/Tools": " Tools"
+            },
+            "max_depth": 2,
+            "style": "agnoster_short",
+            "folder_separator_icon": " \ue0bb "
+          },
+          "style": "powerline",
+          "template": " {{ .Path }} ",
+          "type": "path"
+        },
+        {
+          "background": "#16202B",
+          "foreground": "#00E5FF",
+          "powerline_symbol": "",
+          "options": {
+            "branch_icon": " ",
+            "fetch_status": true
+          },
+          "style": "powerline",
+          "template": " {{ .HEAD }} ",
+          "type": "git",
+          "foreground_templates": [
+            "{{ if or .Merge .Rebase .CherryPick .Revert }}#FF3B30{{ end }} {{ if or .Working.Changed .Staging.Changed }}#FF6A13{{ end }}"
+          ]
+        },
+        {
+          "background": "#0B0F14",
+          "foreground": "#8B98A5",
+          "options": {
+            "style": "roundrock",
+            "threshold": 0
+          },
+          "style": "diamond",
+          "template": "  {{ .FormattedMs }} ",
+          "trailing_diamond": "",
+          "type": "executiontime",
+          "foreground_templates": [
+            "{{ if gt .Ms 10000 }}#FFB000{{ end }}"
+          ]
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "background": "#30302e",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if glob \".claude\" }} Claude{{ end }}",
+          "trailing_diamond": "",
+          "type": "text"
+        },
+        {
+          "background": "#790ECB",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if glob \".kiro\" }} Kiro{{ end }}",
+          "trailing_diamond": "",
+          "type": "text"
+        },
+        {
+          "background": "#202124",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if or (glob \".agent\") (glob \".agents\") }} Antigravity{{ end }}",
+          "trailing_diamond": "",
+          "type": "text"
+        },
+        {
+          "background": "#000000",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if glob \".grok\" }} Grok{{ end }}",
+          "trailing_diamond": "",
+          "type": "text"
+        },
+        {
+          "background": "#0D1117",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if or (glob \".copilot\") (glob \".github/copilot-instructions.md\") }}<#BC8CFF>\uec1e</> Copilot{{ end }}",
+          "trailing_diamond": "",
+          "type": "text"
+        },
+        {
+          "background": "#0D0D0D",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if glob \".codex\" }} Codex{{ end }}",
+          "trailing_diamond": "",
+          "type": "text"
+        },
+        {
+          "background": "#303030",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "options": {
+            "fetch_package_manager": true,
+            "npm_icon": " <#cc3a3a></> ",
+            "yarn_icon": " <#348cba></>",
+            "display_mode": "context"
+          },
+          "style": "diamond",
+          "template": "<#8CC84B>\ue718</> {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }}",
+          "trailing_diamond": "",
+          "type": "node"
+        },
+        {
+          "background": "#306998",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "options": {
+            "display_mode": "context"
+          },
+          "style": "diamond",
+          "template": "<#FFE873>\ue235</> {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}",
+          "trailing_diamond": "",
+          "type": "python"
+        },
+        {
+          "background": "#232F3E",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": " {{.Profile}}{{if .Region}}@{{.Region}}{{end}}",
+          "options": {
+            "display_default": false
+          },
+          "trailing_diamond": "",
+          "type": "aws"
+        },
+        {
+          "background": "#0B0F14",
+          "foreground": "#00E5FF",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "options": {
+            "linux": "",
+            "macos": "",
+            "windows": ""
+          },
+          "style": "diamond",
+          "template": " {{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+          "type": "os"
+        },
+        {
+          "background": "#16202B",
+          "foreground": "#00E5FF",
+          "options": {
+            "charged_icon": "\udb80\udc79 ",
+            "charging_icon": "\udb80\udc84 ",
+            "discharging_icon": "\udb80\udc8d "
+          },
+          "style": "diamond",
+          "template": " {{ if not .Error }}{{ $p := .Percentage }}{{ $s := .State.String }}{{ if eq $s \"Not Charging\" }}󰚥{{ else if eq $s \"Full\" }}󰁹{{ else if eq $s \"Charging\" }}{{ if lt $p 10 }}󰢟{{ else if lt $p 20 }}󰢜{{ else if lt $p 30 }}󰂆{{ else if lt $p 40 }}󰂇{{ else if lt $p 50 }}󰂈{{ else if lt $p 60 }}󰢝{{ else if lt $p 70 }}󰂉{{ else if lt $p 80 }}󰢞{{ else if lt $p 90 }}󰂊{{ else if lt $p 100 }}󰂋{{ else }}󰂅{{ end }}{{ else }}{{ if lt $p 10 }}󰂃{{ else if lt $p 20 }}󰁺{{ else if lt $p 30 }}󰁻{{ else if lt $p 40 }}󰁼{{ else if lt $p 50 }}󰁽{{ else if lt $p 60 }}󰁾{{ else if lt $p 70 }}󰁿{{ else if lt $p 80 }}󰂀{{ else if lt $p 90 }}󰂁{{ else if lt $p 100 }}󰂂{{ else }}󰁹{{ end }}{{ end }} {{ .Percentage }}{{ end }}{{ .Error }} ",
+          "type": "battery",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "foreground_templates": [
+            "{{ if and (lt .Percentage 20) (ne \"Charging\" .State.String) }}#FF3B30{{ end }} {{ if eq \"Discharging\" .State.String }}#FFB000{{ end }}"
+          ]
+        },
+        {
+          "background": "#0B0F14",
+          "foreground": "#C9D1D9",
+          "leading_diamond": "",
+          "options": {
+            "time_format": "02 Jan · 15:04"
+          },
+          "style": "diamond",
+          "template": "  {{ .CurrentDate | date .Format }} ",
+          "trailing_diamond": "",
+          "type": "time"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#00E5FF",
+          "style": "plain",
+          "template": "╰─",
+          "type": "text"
+        },
+        {
+          "foreground": "#00E5FF",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF3B30{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "style": "plain",
+          "template": "❯ ",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "version": 4
+}

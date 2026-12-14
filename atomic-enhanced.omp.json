@@ -1,4 +1,4 @@
-﻿{
+{
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
   "blocks": [
     {
@@ -91,6 +91,60 @@
       "alignment": "right",
       "segments": [
         {
+          "background": "#30302e",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if glob \".claude\" }} Claude{{ end }}",
+          "trailing_diamond": " ",
+          "type": "text"
+        },
+        {
+          "background": "#790ECB",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if glob \".kiro\" }} Kiro{{ end }}",
+          "trailing_diamond": " ",
+          "type": "text"
+        },
+        {
+          "background": "#202124",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if or (glob \".agent\") (glob \".agents\") }} Antigravity{{ end }}",
+          "trailing_diamond": " ",
+          "type": "text"
+        },
+        {
+          "background": "#000000",
+          "foreground": "#FFFFFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if glob \".grok\" }} Grok{{ end }}",
+          "trailing_diamond": " ",
+          "type": "text"
+        },
+        {
+          "background": "#0D1117",
+          "foreground": "#BC8CFF",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if or (glob \".copilot\") (glob \".github/copilot-instructions.md\") }} Copilot{{ end }}",
+          "trailing_diamond": " ",
+          "type": "text"
+        },
+        {
+          "background": "#13166B",
+          "foreground": "#10A37F",
+          "leading_diamond": "",
+          "style": "diamond",
+          "template": "{{ if glob \".codex\" }} Codex{{ end }}",
+          "trailing_diamond": " ",
+          "type": "text"
+        },
+        {
           "background": "#303030",
           "foreground": "#3C873A",
           "leading_diamond": "",
@@ -127,8 +181,8 @@
           "type": "aws"
         },
         {
-          "background": "#b2bec3",
-          "foreground": "#222222",
+          "background": "#222222",
+          "foreground": "#b2bec3",
           "leading_diamond": "",
           "trailing_diamond": "<transparent,background></>",
           "options": {
